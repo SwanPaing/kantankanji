@@ -1,0 +1,22 @@
+
+@media (width <= 768px) {
+    .card {
+        width: 4rem;
+        height: 4rem;
+    }
+    .card h3 {
+        font-size: 1rem;
+        margin: 5px;
+    }
+    .badge {
+        font-size: 7px;
+    }
+    .mean {
+        font-size: 8px;
+    }
+    .circle {
+        width: 0.8rem;
+        height: 0.8rem;
+        right: 0.5rem;
+    }
+}

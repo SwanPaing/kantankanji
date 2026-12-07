@@ -6,10 +6,11 @@ import { ALL_KANJI, GRADES, JLPT_LEVELS } from "../lib/kanjiData";
 import {
   clearSelectedQuizCharacters,
   getSelectedQuizCharacters,
+  saveSelectedQuizCharacters,
   toggleSelectedQuizCharacter,
 } from "../lib/customQuiz";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faFilter, faMagnifyingGlass } from "@fortawesome/free-solid-svg-icons";
+import { faDice, faFilter, faMagnifyingGlass } from "@fortawesome/free-solid-svg-icons";
 
 type Kanji = typeof ALL_KANJI[number];
 
@@ -102,6 +103,14 @@ export default function Home() {
     setSelectedForQuiz(nextCharacters);
   };
 
+  const handleSelectRandom = (count = 10) => {
+    const shuffled = [...filteredKanji].sort(() => Math.random() - 0.5);
+    const chosen = shuffled.slice(0, Math.min(count, shuffled.length)).map((k) => k.character);
+    const combined = Array.from(new Set([...selectedForQuiz, ...chosen]));
+    saveSelectedQuizCharacters(combined);
+    setSelectedForQuiz(combined);
+  };
+
   const handleClearSelection = () => {
     clearSelectedQuizCharacters();
     setSelectedForQuiz([]);
@@ -109,39 +118,42 @@ export default function Home() {
   };
 
   return (
-    <div className="flex flex-col min-h-screen bg-slate-100">
+    <div className="flex flex-col min-h-screen">
       <h1 className="text-4xl font-bold text-black m-2 mt-8 mb-2">簡単な漢字</h1>
       <p className="text-[#464c91] text-xl m-2 mb-6">Kanji Learning App with Quizzes</p>
       <div className="m-2 mb-6">
         <h1 className="mb-4 text-4xl font-bold text-black">Browse Kanji</h1>
-        <div className="mb-4 flex flex-col gap-3 md:flex-row md:items-start">
-          <div className="relative flex-1">
-            <FontAwesomeIcon icon={faMagnifyingGlass} className="absolute left-2.5 top-[50%] -translate-y-1/2 text-[#464c91]" />
-            <input
-              type="text"
-              value={searchTerm}
-              onChange={(event) => setSearchTerm(event.target.value)}
-              placeholder="Search by meaning, onyomi, or kunyomi"
-              className="w-full rounded-lg border border-gray-300 bg-white px-4 py-2 pl-9 text-black shadow-sm outline-none focus:border-[#464c91] focus:ring-1 focus:ring-[#464c91]"
-            />
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="relative">
-            <button
-              type="button"
-              onClick={() => setIsFilterOpen((current) => !current)}
-              className="flex items-center gap-2 rounded-lg border border-[#464c91] bg-white px-4 py-2 text-sm font-medium text-[#464c91] shadow-sm transition hover:bg-[#f2f3ff]"
-            >
-              <FontAwesomeIcon icon={faFilter} />
-              <span>Filter</span>
-              {hasActiveFilters ? <span className="rounded-full bg-[#464c91] px-2 py-0.5 text-xs text-white">{selectedLevels.length + selectedGrades.length}</span> : null}
-            </button>
-            
+        <div className="mb-4 sticky top-[58px] z-40 py-2 -mx-2 px-2 shadow-[0_4px_12px_-4px_rgba(0,0,0,0.08)]">
+          <div className="flex flex-row gap-3 mb-1 md:items-center ">
+            <div className="relative flex-1">
+              <FontAwesomeIcon icon={faMagnifyingGlass} className="absolute left-2.5 top-[50%] -translate-y-1/2 text-[#464c91]" />
+              <input
+                type="text"
+                value={searchTerm}
+                onChange={(event) => setSearchTerm(event.target.value)}
+                placeholder="Search by meaning, onyomi, or kunyomi"
+                className="w-full rounded-lg border border-gray-300 bg-gray-200 px-4 py-2 pl-9 text-black shadow-sm outline-none focus:border-[#464c91] focus:ring-1 focus:ring-[#464c91]"
+              />
             </div>
-          </div>  
-        </div>
-        {isFilterOpen ? (
+
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="relative">
+              <button
+                type="button"
+                onClick={() => setIsFilterOpen((current) => !current)}
+                className="group inline-flex items-center overflow-hidden gap-2 rounded-lg border border-[#464c91] bg-white px-4 py-2 text-[18px] font-medium text-[#464c91] shadow-sm transition-all duration-500 ease-out hover:text-white hover:bg-[#464c91]"
+              >
+                <FontAwesomeIcon icon={faFilter} />
+                <span className="grid max-w-0 grid-cols-[0fr] opacity-0 transition-all duration-300 ease-out group-hover:ml-2 group-hover:max-w-xs group-hover:grid-cols-[1fr] group-hover:opacity-100">
+                  <span className="overflow-hidden whitespace-nowrap text-[17px]">Filter</span>
+                </span>
+                {hasActiveFilters ? <span className="rounded-full bg-[#464c91] px-2 py-0.5 text-xs text-white">{selectedLevels.length + selectedGrades.length}</span> : null}
+              </button>
+              
+              </div>
+            </div> 
+          </div>
+          {isFilterOpen ? (
               <div className="mb-4  z-10 rounded-lg border border-gray-200 bg-white px-4 py-2 shadow-sm">
                 <div className="mb-2">
                   <h2 className="mb-2 text-sm font-semibold text-gray-700">JLPT Levels</h2>
@@ -196,17 +208,26 @@ export default function Home() {
                 </div>
               </div>
             ) : null}
+        </div>
+        
 
         <div className="mb-4 rounded-xl border border-[#464c91]/20 bg-white p-4 shadow-sm">
-          <div className="mb-3 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mb-5 flex gap-4 flex-row items-center justify-between">
             <div>
-              <p className="text-[16px] text-slate-600">Select kanjis to build your custom quiz set.</p>
-            </div>    
+              <p className="text-[10px] sm:text-[16px] text-slate-600">Select kanjis to build your custom quiz set.</p>
+            </div>
+            <button
+              type="button"
+              onClick={() => handleSelectRandom(10)}
+              className="group inline-flex overflow-hidden items-center gap-2 rounded-xl  px-4 py-2 text-sm font-semibold text-[#464c91] transition-all duration-500 ease-out hover:pr-3.5 hover:bg-[#3c437d] hover:text-white cursor-pointer shrink-0 self-start sm:self-auto"
+            >
+              <span className="grid max-w-0 grid-cols-[0fr] opacity-0 transition-all duration-300 ease-out group-hover:ml-2 group-hover:max-w-xs group-hover:grid-cols-[1fr] group-hover:opacity-100">
+                <span className="overflow-hidden whitespace-nowrap text-[15px]">Pick 10 Random Kanji</span>
+              </span>
+              <FontAwesomeIcon icon={faDice} className=" text-2xl" />
+            </button>
           </div>
-          <div className="mb-4 flex flex-wrap items-center gap-2">
-            
-          
-          </div>
+
           <KanjiCard
             items={filteredKanji}
             onCardClick={(kanji) => setSelectedKanji(kanji)}

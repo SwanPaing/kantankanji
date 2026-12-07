@@ -288,10 +288,12 @@ const StudyPlans = () => {
           <button
             type="button"
             onClick={() => setMultiQuiz(null)}
-            className="rounded-full border border-slate-200 bg-white px-4 py-2 text-[18px] font-medium text-black transition hover:border-[#464c91] hover:bg-[#464c91] hover:text-white"
+            className="group inline-flex items-center overflow-hidden rounded-full border border-slate-200 bg-white px-4 py-2 text-[18px] font-medium text-black transition-all duration-500 ease-out hover:pr-3.5 hover:border-[#464c91] hover:bg-[#464c91] hover:text-white"
           >
-            <FontAwesomeIcon icon={faArrowLeft} className="mr-2" />
-            Back to study plans
+            <FontAwesomeIcon icon={faArrowLeft} className="mr-2 whitespace-nowrap" />
+            <span className="grid max-w-0 grid-cols-[0fr] opacity-0 transition-all duration-300 ease-out group-hover:ml-2 group-hover:max-w-xs group-hover:grid-cols-[1fr] group-hover:opacity-100">
+              <span className="overflow-hidden whitespace-nowrap text-[18px]">Back to study plans</span>
+            </span>
           </button>
           <Quiz
             title="Custom Study Quiz"
@@ -315,9 +317,12 @@ const StudyPlans = () => {
             onClick={() =>
               setActiveSession({ ...activeSession, quiz: false })
             }
-            className="rounded-full border border-slate-200 bg-white px-4 py-2 text-[18px] font-medium text-black transition hover:border-[#464c91] hover:bg-[#464c91] hover:text-white"
+            className="group inline-flex items-center overflow-hidden rounded-full border border-slate-300 bg-white px-4 py-2 text-[18px] font-medium text-black transition-all duration-500 ease-out hover:pr-3.5 hover:border-[#464c91] hover:bg-[#464c91] hover:text-white"
           >
-            ← Back to session
+            <FontAwesomeIcon icon={faArrowLeft} className="mr-2 whitespace-nowrap" />
+            <span className="grid max-w-0 grid-cols-[0fr] opacity-0 transition-all duration-300 ease-out group-hover:ml-2 group-hover:max-w-xs group-hover:grid-cols-[1fr] group-hover:opacity-100">
+              <span className="overflow-hidden whitespace-nowrap text-[18px]">Back to session</span>
+            </span>
           </button>
           <Quiz
             title={`${currentLevel.name} — Session ${activeSession.sessionIndex + 1}`}
@@ -343,10 +348,12 @@ const StudyPlans = () => {
         <button
           type="button"
           onClick={goBackToList}
-          className="mb-6 rounded-full border border-slate-200 bg-white px-4 py-2 text-[18px] font-medium text-black transition hover:border-[#464c91] hover:bg-[#464c91] hover:text-white"
+          className="group inline-flex items-center overflow-hidden mb-4 rounded-full border border-slate-300 bg-white px-4 py-2 text-[18px] font-medium text-black transition-all duration-500 ease-out hover:pr-3.5 hover:border-[#464c91] hover:bg-[#464c91] hover:text-white"
         >
-          <FontAwesomeIcon icon={faArrowLeft} className="mr-2" />
-          Back to study plans
+          <FontAwesomeIcon icon={faArrowLeft} className="mr-2 whitespace-nowrap" />
+          <span className="grid max-w-0 grid-cols-[0fr] opacity-0 transition-all duration-300 ease-out group-hover:ml-2 group-hover:max-w-xs group-hover:grid-cols-[1fr] group-hover:opacity-100">
+            <span className="overflow-hidden whitespace-nowrap text-[18px]">Back to study plan</span>
+          </span>
         </button>
 
         {/* Session header */}
@@ -448,33 +455,44 @@ const StudyPlans = () => {
           const isLast = activeSession.sessionIndex === sessions.length - 1;
           return (
             <div className="mt-8 flex items-center justify-between gap-4">
-              <button
-                type="button"
-                disabled={isFirst}
-                onClick={() => {
-                  window.scrollTo({ top: 0, behavior: "instant" });
-                  setActiveSession({ levelId: activeSession.levelId, sessionIndex: activeSession.sessionIndex - 1 });
-                }}
-                className="flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-[15px] font-medium text-black transition hover:border-[#464c91] hover:bg-[#464c91] hover:text-white disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-white disabled:hover:text-black disabled:hover:border-slate-200"
-              >
-                <FontAwesomeIcon icon={faChevronLeft} />
-                Previous session
-              </button>
-              <span className="text-sm text-slate-500">
+              <div className="flex justify-start w-xs">
+                <button
+                  type="button"
+                  disabled={isFirst}
+                  onClick={() => {
+                    window.scrollTo({ top: 0, behavior: "instant" });
+                    setActiveSession({ levelId: activeSession.levelId, sessionIndex: activeSession.sessionIndex - 1 });
+                  }}
+                  className="group inline-flex items-center overflow-hidden gap-2 rounded-full border border-slate-300 bg-white px-4 py-2 text-[15px] font-medium text-black transition-all duration-500 ease-out hover:pr-3.5 hover:border-[#464c91] hover:bg-[#464c91] hover:text-white disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-white disabled:hover:text-black disabled:hover:border-slate-200"
+                >
+                  <FontAwesomeIcon icon={faChevronLeft} className="whitespace-nowrap" />
+                  <span className="grid max-w-0 grid-cols-[0fr] opacity-0 transition-all duration-300 ease-out group-hover:ml-2 group-hover:max-w-xs group-hover:grid-cols-[1fr] group-hover:opacity-100">
+                   <span className="overflow-hidden whitespace-nowrap text-[15px]">Previous session</span>
+                  </span> 
+                </button>
+              </div>
+              
+              <div className="text-sm text-slate-500 ">
                 {activeSession.sessionIndex + 1} / {sessions.length}
-              </span>
-              <button
-                type="button"
-                disabled={isLast}
-                onClick={() => {
-                  window.scrollTo({ top: 0, behavior: "instant" });
-                  setActiveSession({ levelId: activeSession.levelId, sessionIndex: activeSession.sessionIndex + 1 });
-                }}
-                className="flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-[15px] font-medium text-black transition hover:border-[#464c91] hover:bg-[#464c91] hover:text-white disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-white disabled:hover:text-black disabled:hover:border-slate-200"
-              >
-                Next session
-                <FontAwesomeIcon icon={faChevronRight} />
-              </button>
+              </div>
+
+              <div className="flex justify-end w-xs">
+                <button
+                  type="button"
+                  disabled={isLast}
+                  onClick={() => {
+                    window.scrollTo({ top: 0, behavior: "instant" });
+                    setActiveSession({ levelId: activeSession.levelId, sessionIndex: activeSession.sessionIndex + 1 });
+                  }}
+                  className="group inline-flex items-center overflow-hidden gap-2 rounded-full border border-slate-300 bg-white px-4 py-2 text-[15px] font-medium text-black transition-all duration-500 ease-out hover:pr-3.5 hover:border-[#464c91] hover:bg-[#464c91] hover:text-white disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-white disabled:hover:text-black disabled:hover:border-slate-200"
+                >
+                  <span className="grid max-w-0 grid-cols-[0fr] opacity-0 transition-all duration-300 ease-out group-hover:ml-2 group-hover:max-w-xs group-hover:grid-cols-[1fr] group-hover:opacity-100">
+                    <span className="overflow-hidden whitespace-nowrap text-[15px]">Next session</span>
+                  </span>
+                  <FontAwesomeIcon icon={faChevronRight} className="whitespace-nowrap" />
+                </button>
+              </div>
+              
             </div>
           );
         })()}

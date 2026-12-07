@@ -100,3 +100,26 @@ export function getCustomQuizSetItems(set: CustomQuizSet) {
     .map((character) => ALL_KANJI.find((item) => item.character === character))
     .filter((item): item is QuizKanji => Boolean(item));
 }
+
+export function createRandomQuizSet(
+  title?: string,
+  count: number = 10,
+  level: string = "all"
+) {
+  let pool = ALL_KANJI;
+  if (level !== "all") {
+    pool = ALL_KANJI.filter(
+      (k) => k.jlpt_level?.toUpperCase() === level.toUpperCase()
+    );
+    if (pool.length === 0) pool = ALL_KANJI;
+  }
+
+  const shuffled = [...pool].sort(() => Math.random() - 0.5);
+  const selected = shuffled.slice(0, Math.min(count, shuffled.length));
+  const finalTitle =
+    title && title.trim()
+      ? title.trim()
+      : `Random Quiz Set (${selected.length} kanji)`;
+
+  return addCustomQuizSet(finalTitle, selected);
+}

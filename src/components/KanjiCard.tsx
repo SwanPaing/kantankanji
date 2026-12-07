@@ -1,4 +1,5 @@
 import { ALL_KANJI } from "../lib/kanjiData";
+import './KanjiCard.css'
 
 type KanjiCardItem = typeof ALL_KANJI[number];
 
@@ -20,23 +21,23 @@ const KanjiCard = ({ items, onCardClick, selectedCharacters = [], onSelectionTog
   };
 
   return (
-    <div className="grid grid-cols-2 md:grid-cols-5 lg:grid-cols-7 xl:grid-cols-10 gap-2 sm:gap-4 p-2 sm:p-4 text-black">
+    <div className="grid grid-cols-5 md:grid-cols-5 lg:grid-cols-7 xl:grid-cols-10 gap-2  text-black">
       {items.map((item, index) => {
         const isSelected = selectedCharacters.includes(item.character);
 
         return (
-          <div key={item.character || index} className="relative">
+          <div key={item.character || index} className="   relative">
             <button
               type="button"
               onClick={() => onCardClick?.(item)}
-              className={`block w-30 h-30 rounded-lg border p-2 text-center transition-shadow duration-200 hover:shadow-lg ${isSelected ? "border-[#464c91] ring-2 ring-[#464c91]/20 bg-[#f7f8ff]" : "border-gray-300 bg-white"}`}
+              className={`card block w-30 h-30 rounded-lg border p-2 text-center overflow-hidden transition-shadow duration-200 hover:shadow-lg ${isSelected ? "border-[#464c91] ring-2 ring-[#464c91]/20 bg-[#f7f8ff]" : "border-gray-300 bg-white"}`}
             >
               <div>
                 <h3 className="text-3xl font-bold m-2">{item.character}</h3>
-                <p className="text-[14px]">
+                <p className="badge text-[14px]">
                   <span className={`px-2 ${levelColors[item.jlpt_level ?? 'None'] || levelColors.None}`}>{item.jlpt_level ?? 'None'}</span>
                 </p>
-                <p className="text-[15px]">{(item.meanings || []).slice(0, 1).join(', ')}</p>
+                <p className="mean text-[15px]">{(item.meanings || []).slice(0, 1).join(', ')}</p>
               </div>
             </button>
 
@@ -47,7 +48,7 @@ const KanjiCard = ({ items, onCardClick, selectedCharacters = [], onSelectionTog
                   event.stopPropagation();
                   onSelectionToggle?.(item);
                 }}
-                className={`absolute right-3 top-1 w-6 h-6 rounded-full px-2 py-1 text-[11px] border border-slate-300 font-semibold shadow-sm ${isSelected ? "bg-[#464c91] text-white" : "bg-white text-[#464c91] shadow-sm"}`}
+                className={`circle absolute right-5 top-1 w-6 h-6 rounded-full px-1 py-1 text-[11px] border border-slate-300 font-semibold shadow-sm ${isSelected ? "bg-[#464c91] text-white" : "bg-white text-[#464c91] shadow-sm"}`}
               >
                 {isSelected ? "✓" : " "}
               </button>
