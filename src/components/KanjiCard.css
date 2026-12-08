@@ -1,12 +1,17 @@
 
 @media (width <= 768px) {
+    .container {
+        width: 3.75rem;
+        height: 3.75rem;
+        background-color: red;
+    }
     .card {
-        width: 4rem;
-        height: 4rem;
+        width: 3.75rem;
+        height: 3.75rem;
     }
     .card h3 {
         font-size: 1rem;
-        margin: 5px;
+        margin: 3px;
     }
     .badge {
         font-size: 7px;
@@ -17,6 +22,6 @@
     .circle {
         width: 0.8rem;
         height: 0.8rem;
-        right: 0.5rem;
+        
     }
 }

@@ -121,7 +121,7 @@ export default function Home() {
     <div className="flex flex-col min-h-screen">
       <h1 className="text-4xl font-bold text-black m-2 mt-8 mb-2">簡単な漢字</h1>
       <p className="text-[#464c91] text-xl m-2 mb-6">Kanji Learning App with Quizzes</p>
-      <div className="m-2 mb-6">
+      <div className=" mb-6">
         <h1 className="mb-4 text-4xl font-bold text-black">Browse Kanji</h1>
         <div className="mb-4 sticky top-[58px] z-40 py-2 -mx-2 px-2 shadow-[0_4px_12px_-4px_rgba(0,0,0,0.08)]">
           <div className="flex flex-row gap-3 mb-1 md:items-center ">
@@ -211,7 +211,7 @@ export default function Home() {
         </div>
         
 
-        <div className="mb-4 rounded-xl border border-[#464c91]/20 bg-white p-4 shadow-sm">
+        <div className="mb-4 rounded-xl border border-[#464c91]/20 bg-white p-2 shadow-sm">
           <div className="mb-5 flex gap-4 flex-row items-center justify-between">
             <div>
               <p className="text-[10px] sm:text-[16px] text-slate-600">Select kanjis to build your custom quiz set.</p>

@@ -21,12 +21,12 @@ const KanjiCard = ({ items, onCardClick, selectedCharacters = [], onSelectionTog
   };
 
   return (
-    <div className="grid grid-cols-5 md:grid-cols-5 lg:grid-cols-7 xl:grid-cols-10 gap-2  text-black">
+    <div className="grid grid-cols-5 md:grid-cols-5 lg:grid-cols-7 xl:grid-cols-10 gap-2 px-2  text-black">
       {items.map((item, index) => {
         const isSelected = selectedCharacters.includes(item.character);
 
         return (
-          <div key={item.character || index} className="   relative">
+          <div key={item.character || index} className="container relative w-30 h-30 ">
             <button
               type="button"
               onClick={() => onCardClick?.(item)}
@@ -48,7 +48,7 @@ const KanjiCard = ({ items, onCardClick, selectedCharacters = [], onSelectionTog
                   event.stopPropagation();
                   onSelectionToggle?.(item);
                 }}
-                className={`circle absolute right-5 top-1 w-6 h-6 rounded-full px-1 py-1 text-[11px] border border-slate-300 font-semibold shadow-sm ${isSelected ? "bg-[#464c91] text-white" : "bg-white text-[#464c91] shadow-sm"}`}
+                className={`circle absolute right-1 top-1 w-6 h-6 rounded-full px-1 py-1 text-[11px] border border-slate-300 font-semibold shadow-sm ${isSelected ? "bg-[#464c91] text-white" : "bg-white text-[#464c91] shadow-sm"}`}
               >
                 {isSelected ? "✓" : " "}
               </button>
