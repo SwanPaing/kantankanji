@@ -48,9 +48,10 @@ const KanjiCard = ({ items, onCardClick, selectedCharacters = [], onSelectionTog
                   event.stopPropagation();
                   onSelectionToggle?.(item);
                 }}
-                className={`circle absolute right-1 top-1 w-6 h-6 rounded-full px-1 py-1 text-[11px] border border-slate-300 font-semibold shadow-sm ${isSelected ? "bg-[#464c91] text-white" : "bg-white text-[#464c91] shadow-sm"}`}
+                className={`circle absolute right-1 top-1 flex items-center justify-center w-6 h-6 rounded-full px-1 py-1 text-[11px] text-center border border-slate-300 font-semibold shadow-sm ${isSelected ? "bg-[#464c91] text-white" : "bg-white text-[#464c91] shadow-sm"}`}
               >
-                {isSelected ? "✓" : " "}
+                <span className="">{isSelected ? "✓" : " "}</span>
+                
               </button>
             
           </div>
