@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import KanjiCard from "../components/KanjiCard";
 import KanjiDetailModal from "../components/KanjiDetailModal";
@@ -10,7 +10,7 @@ import {
   toggleSelectedQuizCharacter,
 } from "../lib/customQuiz";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faDice, faFilter, faMagnifyingGlass } from "@fortawesome/free-solid-svg-icons";
+import { faCross, faDice, faEye, faEyeSlash, faFilter, faMagnifyingGlass, faPlus, faX, faXmark } from "@fortawesome/free-solid-svg-icons";
 
 type Kanji = typeof ALL_KANJI[number];
 
@@ -21,6 +21,7 @@ export default function Home() {
   const [selectedGrades, setSelectedGrades] = useState<string[]>([]);
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [selectedForQuiz, setSelectedForQuiz] = useState<string[]>(() => getSelectedQuizCharacters());
+  const searchInputRef = useRef<HTMLInputElement>(null);
   const navigate = useNavigate();
 
   const filteredKanji = useMemo(() => {
@@ -128,12 +129,26 @@ export default function Home() {
             <div className="relative flex-1">
               <FontAwesomeIcon icon={faMagnifyingGlass} className="absolute left-2.5 top-[50%] -translate-y-1/2 text-[#464c91]" />
               <input
+                ref={searchInputRef}
                 type="text"
                 value={searchTerm}
                 onChange={(event) => setSearchTerm(event.target.value)}
                 placeholder="Search by meaning, onyomi, or kunyomi"
-                className="w-full rounded-lg border border-gray-300 bg-gray-200 px-4 py-2 pl-9 text-black shadow-sm outline-none focus:border-[#464c91] focus:ring-1 focus:ring-[#464c91]"
+                className="w-full rounded-lg border border-gray-300 bg-gray-200 px-4 py-2 pl-9 pr-9 text-black shadow-sm outline-none focus:border-[#464c91] focus:ring-1 focus:ring-[#464c91]"
               />
+              {searchTerm ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSearchTerm("");
+                    searchInputRef.current?.focus();
+                  }}
+                  aria-label="Clear search"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-full p-1 text-gray-500 transition hover:bg-gray-300/70 hover:text-black cursor-pointer"
+                >
+                  <FontAwesomeIcon icon={faXmark} className="text-sm" />
+                </button>
+              ) : null}
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
@@ -244,24 +259,31 @@ export default function Home() {
                 <button
                   type="button"
                   onClick={() => setShowSelectedKanji((value) => !value)}
-                  className="rounded-md border border-[#464c91] bg-transparent px-3 py-1.5 text-sm text-[#d1d5db] hover:bg-[#464c91]/20"
+                  className="rounded-md bg-transparent px-1 py-1.5 text-sm text-[#464c91] "
                 >
-                  {showSelectedKanji ? "Hide" : "Show"}
+                  {showSelectedKanji ? <FontAwesomeIcon icon={faEyeSlash} className=" text-2xl" /> : <FontAwesomeIcon icon={faEye} className=" text-2xl" />}
                 </button>
                 <button
                   type="button"
                   onClick={handleClearSelection}
-                  className="rounded-md px-3 py-1.5 text-sm text-[#d1d5db] hover:bg-[#464c91]/20"
+                  className="group inline-flex overflow-hidden items-center gap-2 rounded-xl  px-2 py-2 text-sm font-semibold text-red-600 transition-all duration-500 ease-out hover:pr-3.5 hover:bg-red-100 cursor-pointer shrink-0 self-start sm:self-auto"
                 >
-                  Clear selection
+                  <span className="grid max-w-0 grid-cols-[0fr] opacity-0 transition-all duration-300 ease-out group-hover:ml-2 group-hover:max-w-xs group-hover:grid-cols-[1fr] group-hover:opacity-100">
+                    <span className="overflow-hidden whitespace-nowrap text-[15px]">Clear</span>
+                  </span>
+                  <FontAwesomeIcon icon={faXmark} className=" text-xl" />
                 </button>
                 <button
                   type="button"
                   onClick={() => navigate("/quizSets")}
-                  className="rounded-full bg-[#464c91] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#3c437d]"
+                  className="group inline-flex overflow-hidden items-center gap-2 rounded-full  px-2 py-2 text-sm font-semibold transition-all duration-500 ease-out hover:pr-3.5 hover:bg-[#464c91] cursor-pointer shrink-0 self-start sm:self-auto"
                 >
-                  Create a quiz set
+                  <span className="grid max-w-0 grid-cols-[0fr] opacity-0 transition-all duration-300 ease-out group-hover:ml-2 group-hover:max-w-xs group-hover:grid-cols-[1fr] group-hover:opacity-100">
+                    <span className="overflow-hidden whitespace-nowrap text-sm">Create a quiz set</span>
+                  </span>
+                  <FontAwesomeIcon icon={faPlus} className="text-[#464c91] text-xl group-hover:text-white" />
                 </button>
+                
               </div>
             </div>
             {showSelectedKanji ? (
