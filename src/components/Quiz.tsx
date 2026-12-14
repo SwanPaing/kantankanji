@@ -751,11 +751,7 @@ const buildQuestions = (items: QuizItemSource[], settings: QuizSettings, quizVer
   return picked.flat();
 };
 
-const SECTION_META: Array<{ kind: QuestionKind; code: string; label: string }> = [
-  { kind: "reading", code: "問題 1", label: "漢字読み (Reading)" },
-  { kind: "orthography", code: "問題 2", label: "表記 (Orthography)" },
-  { kind: "meaning", code: "問題 3", label: "意味 (Meaning)" },
-];
+
 
 const Quiz = ({ title, subtitle, items, onBack }: QuizProps) => {
   const [settings, setSettings] = useState<QuizSettings>({
@@ -841,21 +837,7 @@ const Quiz = ({ title, subtitle, items, onBack }: QuizProps) => {
       });
   }, [questions, userAnswers, filterMode]);
 
-  const sectionBreakdown = useMemo(() => {
-    return SECTION_META.map((meta) => {
-      const sectionItems = questions
-        .map((q, idx) => ({ q, idx }))
-        .filter(({ q }) => q.kind === meta.kind);
-      const correct = sectionItems.filter(({ q, idx }) => userAnswers[idx] === q.answer).length;
-      return {
-        ...meta,
-        total: sectionItems.length,
-        correct,
-        percent: sectionItems.length ? Math.round((correct / sectionItems.length) * 100) : 0,
-      };
-    }).filter((s) => s.total > 0);
-  }, [questions, userAnswers]);
-
+  
   const handleAnswer = (option: string) => {
     if (!currentQuestion) return;
     // Practice mode locks after answering; Exam mode allows changing answers until submission

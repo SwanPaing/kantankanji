@@ -10,7 +10,7 @@ import {
   toggleSelectedQuizCharacter,
 } from "../lib/customQuiz";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faCross, faDice, faEye, faEyeSlash, faFilter, faMagnifyingGlass, faPlus, faX, faXmark } from "@fortawesome/free-solid-svg-icons";
+import { faDice, faEye, faEyeSlash, faFilter, faMagnifyingGlass, faPlus, faXmark } from "@fortawesome/free-solid-svg-icons";
 
 type Kanji = typeof ALL_KANJI[number];
 

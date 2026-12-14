@@ -672,7 +672,7 @@ const QuizSets = () => {
                       </button>
                       <button
                         type="button"
-                        onClick={(e) => {
+                        onClick={() => {
                           startQuizDirectly(set);
                         }}
                         className={`flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-white text-sm font-semibold transition-colors cursor-pointer ${set.btn}`}
@@ -736,7 +736,7 @@ const QuizSets = () => {
               <div className="flex flex-col sm:flex-row gap-2 shrink-0">
                 <button
                   type="button"
-                  onClick={(e) => {
+                  onClick={() => {
                     startQuizDirectly(set);
                   }}
                   className={`flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-white text-sm font-semibold transition-colors cursor-pointer ${set.btn}`}
