@@ -968,7 +968,7 @@ const Quiz = ({ title, subtitle, items, onBack }: QuizProps) => {
     );
 
     return (
-      <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+      <div className="rounded-3xl border border-slate-200 bg-white px-4 py-6 shadow-sm">
         <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <div className="flex flex-wrap items-center gap-2">
@@ -1111,7 +1111,7 @@ const Quiz = ({ title, subtitle, items, onBack }: QuizProps) => {
         </div>
 
         <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-          <p className="text-[15px] text-slate-500">
+          <p className="text-[12px] sm:text-[15px] text-slate-500">
             {items.length} kanji · {questions.length} questions ready
             {isExamMode && settings.timed ? ` · ${estimatedMinutes} min exam limit` : ""}
           </p>

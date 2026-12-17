@@ -360,7 +360,7 @@ const QuizSets = () => {
   // -------------------------------------------------------------------------
   if (activeQuizSet) {
     return (
-      <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-6xl  py-8 sm:px-6 lg:px-8">
         <div className="space-y-4">
           <button
             type="button"
@@ -549,7 +549,7 @@ const QuizSets = () => {
   // 3. QUIZ SETS LIST VIEW (Default)
   // -------------------------------------------------------------------------
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8 grid justify-center">
+    <div className="mx-auto max-w-6xl py-8 sm:px-6 lg:px-8 grid justify-center">
       <div className="mb-8">
         <h1 className="mt-2 text-5xl font-semibold text-slate-900">Quiz Sets</h1>
         <p className="mt-3 text-[#464c91] text-lg">
@@ -592,7 +592,7 @@ const QuizSets = () => {
         ) : null}
 
         {/* Custom Saved Sets Section */}
-        <div className="w-full max-w-4xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <div className="w-full max-w-4xl rounded-2xl border border-slate-200 bg-white px-2 py-6 shadow-sm">
           <div className="flex gap-3 flex-row items-center justify-between">
             <div>
               <h2 className="text-xl font-semibold text-slate-900">Saved custom quiz sets</h2>
@@ -604,7 +604,7 @@ const QuizSets = () => {
                 setRandomTitle(`Random Quiz Set (${randomCount} kanji)`);
                 setIsRandomModalOpen(true);
               }}
-              className="group inline-flex overflow-hidden items-center gap-2 rounded-xl  px-4 py-2 text-sm font-semibold text-[#464c91] transition-all duration-500 ease-out hover:pr-3.5 hover:bg-[#3c437d] hover:text-white cursor-pointer shrink-0 self-start sm:self-auto"
+              className="group inline-flex overflow-hidden items-center gap-2 rounded-xl  px-2 py-2 text-sm font-semibold text-[#464c91] transition-all duration-500 ease-out hover:pr-3.5 hover:bg-[#3c437d] hover:text-white cursor-pointer shrink-0 self-start sm:self-auto"
             >
               <span className="grid max-w-0 grid-cols-[0fr] opacity-0 transition-all duration-300 ease-out group-hover:ml-2 group-hover:max-w-xs group-hover:grid-cols-[1fr] group-hover:opacity-100">
                 <span className="overflow-hidden whitespace-nowrap text-[15px]">Create Random Quiz Set</span>
